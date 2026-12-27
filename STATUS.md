@@ -13,3 +13,10 @@ Funktionsgranskning och releasebedömning slutförd. Den kanoniska kärnan plus 
 ## Steg 10 – 2026-10-31
 
 Åtta reproducerbara E2E-scenarier har lagts i `tests/image-workflow-e2e-scenarios.md`. Tio av tio statiska kontraktskontroller passerar (se `docs/step-10-static-results.json`). **Detta är inte live-E2E:** bildgenerering, bildinmatning, filartefakter, verktygsfel och verklig CI-körning är ännu inte verifierade. Release fortsatt blockerad. Se `docs/step-10-image-e2e-tests.md`.
+
+## 2026-12-27 – GPT Byggaren 1.7.1 / projekt 1.1.0
+
+De sex migrationsstegen är strukturellt genomförda. Sex runtimearkiv och
+projektarkiv byggs från oförändrad kanonisk kärna och en befintlig Skill.
+Claude Plugin är ett distributionsmål, inte verifierad funktionell aktivering.
+Release fortsatt blockerad av värdtester och CI. Se `docs/migration-1.7.1.md`.

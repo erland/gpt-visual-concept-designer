@@ -1,11 +1,11 @@
-# Utvecklingsplan – migration till GPT Byggaren 1.6.33
+# Utvecklingsplan – migration till GPT Byggaren 1.7.1
 
 1. [x] Inventering och bevarande av original.
-2. [x] Modern projektmodell och Skill-ansvar; bildberoenden identifierade.
-3. [x] Installera originalmotor 1.6.33 och källvalidera.
-4. [x] Bygga fem distributioner; distributionsvalidering godkänd i steg 4.
-5. [x] Dokumentation och filhygien; bevara äldre filer i väntan på verifierad ersättning.
-6. [x] Slutverifiering utförd; release-gate blockerad av dokumenterade öppna kontroller.
-7. [ ] Åtgärda releaseblockerare och värdtesta bildfunktionerna.
+2. [x] Projektmodell med en Skill och sex byggmål.
+3. [x] Originalmotor 1.7.1 – självtest och installation.
+4. [x] Bygg sex distributioner och projekt-ZIP.
+5. [x] Dokumentation och filhygien.
+6. [x] Strukturell slutverifiering.
+7. [ ] Verifiera GitHub Actions och bildfunktioner i respektive värd. Besluta därefter om release.
 
-Versionen 1.0.0 är bevarad; `0.0.0-dev` är en byggbeteckning.
+Projektversion 1.1.0. Se `docs/migration-1.7.1.md`.

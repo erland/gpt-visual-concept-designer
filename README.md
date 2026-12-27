@@ -1,7 +1,7 @@
 # Visual Concept Designer
 
-**Version:** 1.0.0  
-**Status:** Aktiv GPT-konfiguration  
+**Version:** 1.1.0  
+**Status:** Sex distributionspaket; funktionella värdtester återstår  
 
 Visual Concept Designer är en guidande visuell designpartner för TV-spel, serietidningar, animation, illustration, brädspel och pitchmaterial. GPT:n hjälper både nybörjare och erfarna kreatörer att gå från vag idé eller befintlig skiss till ett sammanhängande visuellt koncept och ett användbart produktionsunderlag.
 
@@ -31,7 +31,7 @@ Visual Concept Designer är en guidande visuell designpartner för TV-spel, seri
 
 ## Installera GPT:n
 
-Följ `INSTALLATION.md`. Börja med att kopiera `gpt/gpt-instructions.md` till GPT:ns instruktioner och ladda därefter upp knowledge-filerna enligt `knowledge/knowledge-manifest.yaml`.
+Följ `INSTALLATION.md` och respektive distributions README. Den manuella Custom GPT-installationen är historisk.
 
 ## Användning
 
@@ -40,7 +40,7 @@ Se `USAGE.md` för nybörjarflöde, expertsnabbspår, skissläge, designlåsning
 ## Kvalitetssäkring
 
 - 20 av 20 Knowledge-filer är definierade i manifestet.
-- Huvudinstruktionen valideras mot plattformens teckengräns.
+- Kanoniska instruktioner och skillresurser valideras vid distributionsbygget.
 - Regressionstester och paketvaliderare finns kvar som aktuella QA-verktyg.
 - Historiska testresultat, preflight-rapporter, changelog och äldre release notes finns i Git-historiken och lagras inte längre i working tree.
 
@@ -58,15 +58,15 @@ Designspecifikationen är projektets sanningskälla. När en riktning är klar f
 Bildprompter kompileras internt från designspecifikationen. Endast bildrelevanta uppgifter skickas till Image generation. Vid fel görs ett enda omförsök med en minimal brief.
 
 
-## Distributioner med GPT Byggaren 1.6.33
+## Distributioner med GPT Byggaren 1.7.1
 
 Den **aktiva** kanoniska beteendekällan är `canonical/core.md` tillsammans med
 `canonical/skills/visual-concept-design/behavior.md`. De äldre instruktionerna i
 `assistant/` och `gpt/` finns kvar för spårbarhet, inte som redigeringskälla.
 
-Fem jämbördiga distributionsmål deklareras i `gpt-project.yaml`:
+Sex jämbördiga distributionsmål deklareras i `gpt-project.yaml`:
 ChatGPT Chat (`chat`), OpenAI Plugin (`plugin`), Claude Projects
-(`claude_project`), Claude Skills (`claude_skills`) och OpenCode (`opencode`).
+(`claude_project`), Claude Skills (`claude_skills`), Claude Plugin (`claude_plugin`) och OpenCode (`opencode`). Claude Plugin har en enda Skill: `/visual-concept-designer:visual-concept-design`; ingen extra start-Skill behövs.
 `custom_gpt` är ett historiskt, inaktiverat mål. `runtime-distribution-registry.yaml`
 och 1.5-kontraktet är historiskt material och får inte användas för att styra
 aktuella distributioner.
@@ -76,9 +76,10 @@ Bygg och validera från projektroten (kräver Python och PyYAML):
 ```bash
 python3 scripts/build_distributions.py --project-root .
 python3 scripts/validate_distributions.py --project-root .
+python3 scripts/validate_generated_delivery.py --project-root . --dist-dir dist --require-current-targets
 ```
 
-GitHub Actions använder samma projektlokala 1.6.33-kompatibla motorfiler och
+GitHub Actions använder samma projektlokala 1.7.1 motorfiler och
 kontrollerar samtliga distributionspaket. Den versionsstyrda originalmotorn
 är migreringens bas; använd inte en flytande `latest`-version vid uppdatering.
 
@@ -86,5 +87,4 @@ kontrollerar samtliga distributionspaket. Den versionsstyrda originalmotorn
 inte att bildgenerering eller bildanalys fungerar hos varje värd. Kontrollera
 värdkraven i `docs/runtime-image-requirements.md`. Ingen release har godkänts.
 
-Se `STATUS.md`, `docs/step-5-documentation-hygiene.md` och
-`docs/migration-verification.md` för aktuella resultat och avvikelser.
+Se `STATUS.md`, `docs/migration-1.7.1.md` för aktuella resultat och avvikelser.

@@ -1,6 +1,8 @@
 # Installation av Visual Concept Designer
 
-## 1. Skapa GPT:n
+> Aktuell installation: använd respektive byggt distributionspaket. Avsnitt 1–5 nedan beskriver den historiska manuella Custom GPT-installationen.
+
+## 1. Skapa GPT:n (historiskt)
 
 Skapa en ny anpassad GPT och använd:
 
@@ -50,6 +52,8 @@ Aktivera Data Analysis/Code Interpreter för att GPT:n ska kunna importera, vali
 
 Aktivera både **Image generation** och **Code Interpreter & Data Analysis**. Prompt Compiler ser till att Code Interpreter endast används för projektfiler och zip-paket, medan konstnärliga bilder alltid går till Image generation.
 
-## Aktuell migrerad källa (GPT Byggaren 1.6.33)
+## Aktuell migrerad källa (GPT Byggaren 1.7.1)
 
 Aktiv instruktion härleds från `canonical/core.md` och `canonical/skills/visual-concept-design/behavior.md`. Tidigare manuell Custom GPT-installation och instruktionen `gpt/gpt-instructions.md` är historiska. För nya distributioner, använd instruktionerna i respektive byggt paket. Värdens bildfunktioner måste verifieras separat.
+
+Claude Plugin installeras från `visual-concept-designer-claude-plugin-1.1.0.zip` enligt paketets README. Anropa `/visual-concept-designer:visual-concept-design`. Bildgenerering och bildanalys kräver kompatibla verktyg i värden. Ingen separat Engine ZIP behövs.

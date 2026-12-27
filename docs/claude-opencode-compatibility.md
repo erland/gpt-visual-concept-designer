@@ -1,4 +1,4 @@
-> **Historisk kompatibilitetsbedömning (GPT Byggaren 1.5.0).** Dokumentet beskriver tidigare migrationsbeslut, inte aktuell aktivering i 1.6.33. Nuvarande konfiguration finns i `gpt-project.yaml`; fem distributioner kan byggas men funktionell bildkapacitet och runtimeparitet är fortfarande overifierade.
+> **Historisk kompatibilitetsbedömning (GPT Byggaren 1.5.0).** Dokumentet beskriver tidigare migrationsbeslut, inte aktuell aktivering i 1.7.1. Nuvarande konfiguration finns i `gpt-project.yaml`; sex distributioner kan byggas men funktionell bildkapacitet och runtimeparitet är fortfarande overifierade.
 
 # Claude Projects och OpenCode – runtime compatibility
 
@@ -72,3 +72,7 @@ En runtime kan aktiveras senare om den kan uppfylla samma kritiska kontrakt:
 5. samma failure/retry-policy.
 
 Ingen canonical produktregel ändras av denna bedömning.
+
+## Tillägg 1.7.1 – Claude Plugin
+
+Strukturellt byggmål; compatibility: reduced, activation: not_active. Samma blockerare och förutsättningar som Claude Skills. Ingen funktionell kompatibilitet påstås före värdtest.
