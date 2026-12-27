@@ -1,11 +1,11 @@
-# Migrationschecklista 1.6.33
+# Migrationschecklista 1.7.1
 
-- [x] Inventering och bevarande av original
-- [x] Motor 1.6.33 självtest (tidigare steg)
-- [x] Modern projektmodell och en sammanhållen Skill
-- [x] Installerat och använt motorn
-- [x] Fem byggda och strukturellt validerade distributioner (steg 4)
-- [x] Dokumentation och filhygien; 1.5-filerna inventerade, inte raderade
-- [x] CI anpassad till aktiva runtime-mål och byggkommandon
-- [ ] Funktionell bildgenerering och bildanalys i värdmiljöerna
-- [x] Slutlig release-gate körd: BLOCKERAD, ingen publicering
+- [x] Inventering och bevarande av original.
+- [x] Projektmodell: sex mål, befintlig Skill, explicit resursägarskap.
+- [x] Originalmotor: självtest och installerare.
+- [x] Sex distributioner samt projekt-ZIP.
+- [x] Dokumentation och filhygien; historiska filer behålls.
+- [x] Strukturell slutverifiering: kontrakt, lint, testmanifest, arkiv och checksummor.
+- [ ] GitHub Actions-verifiering.
+- [ ] Funktionell värdverifiering, inklusive bildgenerering och bildanalys.
+- [ ] Releasebeslut efter ovanstående kontroller.

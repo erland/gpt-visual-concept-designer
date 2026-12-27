@@ -23,6 +23,7 @@ För varje scenario: dokumentera runtime/version, datum, körande testare, exakt
 | OpenAI Plugin | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN |
 | Claude Projects | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN |
 | Claude Skills | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN |
+| Claude Plugin | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN |
 | OpenCode | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN | NOT_RUN |
 
 **Viktigt:** Ett BLOCKED kan vara ett korrekt konstaterat värdberoende; det är inte PASS. Testerna för bildinmatning och bildgenerering kräver verkligen fungerande verktyg i respektive värd.

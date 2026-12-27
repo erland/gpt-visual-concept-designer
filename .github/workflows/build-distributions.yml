@@ -23,9 +23,12 @@ jobs:
       - name: Resolve version
         id: version
         shell: bash
+        env:
+          EVENT_NAME: ${{ github.event_name }}
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
         run: |
-          if [[ "${{ github.event_name }}" == "release" ]]; then
-            TAG='${{ github.event.release.tag_name }}'
+          if [[ "$EVENT_NAME" == "release" ]]; then
+            TAG="$RELEASE_TAG"
             if [[ ! "$TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+([+-][0-9A-Za-z.-]+)?$ ]]; then
               echo "Invalid release tag: $TAG (expected v<semver>)" >&2
               exit 1
@@ -39,23 +42,37 @@ jobs:
       - name: Install build dependency
         run: python3 -m pip install PyYAML
 
+      - name: Canonical lint and source contract
+        env:
+          PYTHONDONTWRITEBYTECODE: "1"
+        run: |
+          python3 scripts/lint_gpt_project.py --project-root .
+          python3 scripts/validate_generated_delivery.py --project-root . --require-current-targets
+
       - name: Validate source tests
         run: python3 tests/validate_tests.py
 
       - name: Verify image workflow contract (static, not host E2E)
         run: python3 tests/verify_image_workflow_contract.py
 
-      - name: Build distributions (GPT Byggaren 1.6.33)
+      - name: Build distributions (GPT Byggaren 1.7.1)
         run: python3 scripts/build_distributions.py --project-root . --version "${{ steps.version.outputs.version }}"
 
       - name: Validate distributions
-        run: python3 scripts/validate_distributions.py --project-root .
+        run: |
+          python3 scripts/validate_distributions.py --project-root .
+          python3 scripts/validate_generated_delivery.py --project-root . --require-current-targets --dist-dir dist --project-zip "dist/visual-concept-designer-project-${{ steps.version.outputs.version }}.zip"
+          python3 scripts/verify_distribution_outputs.py --project-root . --version "${{ steps.version.outputs.version }}"
+          (cd dist && sha256sum -c SHA256SUMS.txt)
 
       - name: Upload workflow artifacts
         uses: actions/upload-artifact@v4
         with:
           name: visual-concept-designer-v${{ steps.version.outputs.version }}
-          path: dist/*.zip
+          path: |
+            dist/*.zip
+            dist/DELIVERY-MANIFEST.json
+            dist/SHA256SUMS.txt
           retention-days: 14
 
   release-assets:
@@ -74,4 +91,5 @@ jobs:
       - name: Attach assets to GitHub Release
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh release upload "${{ github.event.release.tag_name }}" dist/*.zip --clobber --repo "${{ github.repository }}"
+          RELEASE_TAG: ${{ github.event.release.tag_name }}
+        run: gh release upload "$RELEASE_TAG" dist/*.zip dist/SHA256SUMS.txt dist/DELIVERY-MANIFEST.json --clobber --repo "${{ github.repository }}"
